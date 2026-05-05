@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unit 1: Los meses del año con Sonia</title>
+<style>
+:root{
+  --primary:#2563eb;
+  --primary-dark:#1e40af;
+  --accent:#7c3aed;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --border:#dbe3ef;
+  --text:#1f2937;
+  --muted:#64748b;
+  --success-bg:#ecfdf5;
+  --success:#166534;
+  --error-bg:#fef2f2;
+  --error:#991b1b;
+  --warning-bg:#fffbeb;
+  --warning-border:#fde68a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:white;
+  padding:34px 18px;
+  text-align:center;
+}
+header h1{margin:0 0 8px;font-size:2rem}
+header p{margin:0;opacity:.95}
+main{
+  max-width:1120px;
+  margin:auto;
+  padding:24px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 8px 22px rgba(15,23,42,.06);
+}
+.badge{
+  display:inline-block;
+  background:#eef2ff;
+  color:#3730a3;
+  border-radius:999px;
+  padding:7px 12px;
+  font-size:.9rem;
+  font-weight:bold;
+  margin:4px 6px 10px 0;
+}
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-bottom:20px;
+}
+.tab-btn{
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:white;
+  color:var(--primary);
+  border:1px solid var(--border);
+  cursor:pointer;
+  font-weight:bold;
+  font-size:1rem;
+}
+.tab-btn.active{
+  background:var(--primary);
+  color:white;
+}
+.tab-content{display:none}
+.tab-content.active{display:block}
+h2{color:var(--primary-dark);margin-top:0}
+h3{color:#0f172a;margin-top:22px}
+.instruction{
+  background:#eff6ff;
+  border-left:5px solid var(--primary);
+  padding:12px 14px;
+  border-radius:12px;
+  color:#1e3a8a;
+}
+.prompt{
+  background:var(--warning-bg);
+  border:1px solid var(--warning-border);
+  border-radius:14px;
+  padding:16px;
+  line-height:1.6;
+}
+.glossary{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:10px;
+}
+.glossary div{
+  background:#eef2ff;
+  padding:11px;
+  border-radius:12px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+  background:white;
+}
+th{
+  background:#eff6ff;
+  color:#1e3a8a;
+}
+td,th{
+  border:1px solid #cbd5e1;
+  padding:10px;
+  text-align:left;
+  vertical-align:top;
+}
+.unit-toggle{
+  width:100%;
+  text-align:left;
+  background:#eef2ff;
+  color:#1e40af;
+  border:1px solid #c7d2fe;
+  border-radius:14px;
+  padding:15px;
+  font-size:1.05rem;
+  font-weight:bold;
+  cursor:pointer;
+  margin:10px 0;
+}
+.unit-body{display:none;margin-top:14px}
+.unit-body.open{display:block}
+.audio-panel{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  margin:14px 0;
+}
+.audio-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  margin-bottom:12px;
+}
+button.action{
+  padding:11px 14px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+  margin:6px 4px 8px 0;
+}
+button.action:hover{background:var(--primary-dark)}
+.audio-status{
+  display:inline-block;
+  background:#eef2ff;
+  color:#1e40af;
+  border:1px solid #c7d2fe;
+  border-radius:999px;
+  padding:6px 10px;
+  font-weight:bold;
+}
+.audio-panel input[type=range]{
+  width:100%;
+  accent-color:var(--primary);
+  cursor:pointer;
+}
+.timeline-label{
+  font-weight:bold;
+  color:var(--primary-dark);
+  margin:10px 0 4px;
+}
+.part-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.part-buttons button.selected-part{
+  background:#1e40af;
+  box-shadow:0 0 0 3px #bfdbfe;
+}
+.audio-note{
+  color:var(--muted);
+  font-size:.92rem;
+  margin-bottom:0;
+}
+.big-word{
+  font-size:1.2rem;
+  font-weight:bold;
+  color:#047857;
+}
+.translation-grid,
+.rubric,
+.example-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px;
+}
+.translation-box,
+.rubric div,
+.example-card{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+}
+.question{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  margin:12px 0;
+}
+.question.correct{
+  background:var(--success-bg);
+  border-color:#86efac;
+}
+.question.incorrect{
+  background:var(--error-bg);
+  border-color:#fca5a5;
+}
+.answer-feedback{
+  font-weight:bold;
+  margin-top:8px;
+}
+.correct-text{color:var(--success)}
+.incorrect-text{color:var(--error)}
+.feedback{
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  border-radius:12px;
+  background:var(--success-bg);
+  color:var(--success);
+  border:1px solid #bbf7d0;
+  font-weight:bold;
+}
+.feedback.show{display:block}
+input,select,textarea{
+  width:100%;
+  padding:10px;
+  border:1px solid #cbd5e1;
+  border-radius:12px;
+  margin:8px 0 10px;
+  font-size:1rem;
+}
+textarea{
+  min-height:150px;
+  resize:vertical;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:24px;
+  font-size:.92rem;
+}
+@media(max-width:760px){
+  .tabs{grid-template-columns:1fr 1fr}
+  header h1{font-size:1.55rem}
+  main{padding:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Unidad 1 / Unit 1: Los meses del año con Sonia / The Months of the Year with Sonia</h1>
+  <p>Aprende los meses, el clima y la vida cotidiana en español / Learn months, weather, and daily life in Spanish</p>
+</header>
+
+<main>
+  <section class="card">
+    <span class="badge">Región / Region: Estados Unidos / Michigan</span>
+    <span class="badge">Género / Genre: Ficción realista / Meses y clima / Realistic Fiction / Months and Weather</span>
+    <span class="badge">Nivel / Level: Español principiante / Beginner Spanish</span>
+    <p>Esta lección ayuda a los estudiantes a aprender los meses del año, expresiones del clima, actividades simples, comprensión auditiva, conversaciones en parejas y escritura breve en español. / This lesson helps students learn the months of the year, weather expressions, simple activities, listening comprehension, partner conversations, and short writing in Spanish.</p>
+  </section>
+
+  <nav class="tabs" aria-label="Skill tabs">
+    <button class="tab-btn active" onclick="openTab('reading',this)">Lectura / Reading</button>
+    <button class="tab-btn" onclick="openTab('listening',this)">Escuchar / Listening</button>
+    <button class="tab-btn" onclick="openTab('speaking',this)">Hablar / Speaking</button>
+    <button class="tab-btn" onclick="openTab('writing',this)">Escribir / Writing</button>
+  </nav>
+
+  <section id="reading" class="tab-content active">
+    <div class="card">
+      <button class="unit-toggle" onclick="toggleUnit('unit1Body','unit1Icon')"><span id="unit1Icon">−</span> Unidad 1 / Unit 1: Los meses de Sonia / Sonia’s Months</button>
+      <div id="unit1Body" class="unit-body open">
+        <h2>Lectura / Reading</h2>
+        <p class="instruction"><b>Instrucción / Instruction:</b> Read the story in Spanish. Use the glossary and sentence table to understand the text.</p>
+
+        <h3>Ejercicio 1 / Exercise 1: Glosario / Glossary</h3>
+        <div class="glossary">
+          <div><b>enero</b> = January</div>
+          <div><b>febrero</b> = February</div>
+          <div><b>marzo</b> = March</div>
+          <div><b>abril</b> = April</div>
+          <div><b>mayo</b> = May</div>
+          <div><b>junio</b> = June</div>
+          <div><b>julio</b> = July</div>
+          <div><b>agosto</b> = August</div>
+          <div><b>septiembre</b> = September</div>
+          <div><b>octubre</b> = October</div>
+          <div><b>noviembre</b> = November</div>
+          <div><b>diciembre</b> = December</div>
+          <div><b>hace frío</b> = it is cold</div>
+          <div><b>hace calor</b> = it is hot</div>
+          <div><b>hace sol</b> = it is sunny</div>
+          <div><b>llueve</b> = it rains</div>
+          <div><b>maleta</b> = suitcase</div>
+          <div><b>recuerdos</b> = souvenirs / memories</div>
+        </div>
+
+        <h3>Ejercicio 2 / Exercise 2: Lectura del cuento / Story Reading — Los meses de Sonia / Sonia’s Months</h3>
+        <div class="prompt">
+          <h4>Parte 1</h4>
+          <p>Enero es frío en Michigan. Sonia está en casa. Ella está con su familia. Tiene chocolate caliente. Dice: “Quiero estar en casa.”</p>
+          <p>En febrero, Sonia está feliz. Es el mes de su cumpleaños. Ella tiene 13 años. Quiere un pastel. Su familia está con ella.</p>
+          <p>En marzo, el clima cambia. No hace mucho frío. Sonia quiere jugar afuera. Ella está en el parque. Tiene un balón.</p>
+          <p>En abril, llueve mucho. Sonia está en casa. Ella quiere ver televisión. También quiere leer un libro.</p>
+          <p>En mayo, hace sol. Sonia está muy contenta. Ella quiere jugar fútbol. Tiene práctica con sus amigos.</p>
+          <p>En junio, no hay escuela. Sonia está de vacaciones. Quiere viajar. Tiene una maleta.</p>
+
+          <h4>Parte 2</h4>
+          <p>En julio, hace calor. Sonia está en el lago. Ella tiene agua y comida. Quiere nadar.</p>
+          <p>En agosto, Sonia está con su familia. Ellos están en un viaje. Sonia quiere comprar recuerdos. Tiene dinero.</p>
+          <p>En septiembre, Sonia está en la escuela. Ella tiene clases. Quiere aprender mucho.</p>
+          <p>En octubre, hace frío otra vez. Sonia está afuera. Ve hojas rojas y amarillas. Quiere tomar fotos.</p>
+          <p>En noviembre, Sonia está con su familia. Es un mes especial. Ella tiene comida rica. Quiere ayudar en casa.</p>
+          <p>En diciembre, hace mucho frío. Sonia está en casa. Tiene regalos. Quiere compartir con su familia.</p>
+          <p><b>Al final del año</b>, Sonia está feliz. Ella tiene muchos recuerdos. Y quiere un nuevo año.</p>
+        </div>
+
+        <h3>Ejercicio 3 / Exercise 3: Tabla de oraciones / Sentence Table</h3>
+        <table>
+          <tr><th>English</th><th>Spanish</th></tr>
+          <tr><td>January is cold in Michigan.</td><td>Enero es frío en Michigan.</td></tr>
+          <tr><td>In February, Sonia is happy.</td><td>En febrero, Sonia está feliz.</td></tr>
+          <tr><td>In March, the weather changes.</td><td>En marzo, el clima cambia.</td></tr>
+          <tr><td>In April, it rains a lot.</td><td>En abril, llueve mucho.</td></tr>
+          <tr><td>In May, it is sunny.</td><td>En mayo, hace sol.</td></tr>
+          <tr><td>In June, there is no school.</td><td>En junio, no hay escuela.</td></tr>
+          <tr><td>In July, it is hot.</td><td>En julio, hace calor.</td></tr>
+          <tr><td>In September, Sonia is at school.</td><td>En septiembre, Sonia está en la escuela.</td></tr>
+          <tr><td>In December, it is very cold.</td><td>En diciembre, hace mucho frío.</td></tr>
+          <tr><td>Sonia has many memories.</td><td>Sonia tiene muchos recuerdos.</td></tr>
+        </table>
+      </div>
+    </div>
+</section>
+
+  <section id="listening" class="tab-content">
+    <div class="card">
+      <h2>Escuchar / Listening</h2>
+<h3>Ejercicio 1 / Exercise 1: Escucha el audio / Listen to the Audio</h3>
+      <p class="instruction"><b>Instrucción / Instruction:</b> Listen to the audio. Then answer the 8 questions. Choose A, B, or C. Click “Check Answers” to see feedback for each question.</p>
+
+      <div class="audio-panel">
+        <div class="audio-controls">
+          <button class="action" onclick="playListeningAudio()">🔊 Play</button>
+          <button class="action" onclick="pauseListeningAudio()">⏸ Pause</button>
+          <button class="action" onclick="resumeListeningAudio()">▶ Resume</button>
+          <button class="action" onclick="stopListeningAudio()">⏹ Stop</button>
+          <span id="listeningPlayStatus" class="audio-status">Stopped</span>
+        </div>
+        <label for="audioTimeline"><b>Audio timeline</b></label>
+        <input type="range" id="audioTimeline" min="0" max="2" value="0" step="1" oninput="selectListeningPart(Number(this.value), false)" onchange="selectListeningPart(Number(this.value), true)">
+        <p id="timelineLabel" class="timeline-label">Part 1: January to April.</p>
+        <p id="listeningStatus">Selected: Part 1</p>
+        <div class="part-buttons">
+          <button id="listeningPart0" class="action selected-part" onclick="selectListeningPart(0, true)">Part 1</button>
+          <button id="listeningPart1" class="action" onclick="selectListeningPart(1, true)">Part 2</button>
+          <button id="listeningPart2" class="action" onclick="selectListeningPart(2, true)">Part 3</button>
+        </div>
+      </div>
+
+      <div class="prompt">
+        <p><b>Part 1:</b> En enero, hace frío. Sonia está en casa con su familia. En febrero, Sonia está feliz porque es el mes de su cumpleaños. En marzo, el clima cambia. En abril, llueve mucho.</p>
+        <p><b>Part 2:</b> En mayo, hace sol. Sonia quiere jugar fútbol. En junio, no hay escuela. Sonia está de vacaciones y tiene una maleta. En julio, hace calor y Sonia está en el lago.</p>
+        <p><b>Part 3:</b> En septiembre, Sonia está en la escuela. En octubre, ve hojas rojas y amarillas. En diciembre, hace mucho frío. Sonia tiene regalos y quiere compartir con su familia.</p>
+      </div>
+
+      <h3>Ejercicio 2 / Exercise 2: Preguntas de comprensión auditiva / Listening Questions</h3>
+      <div class="question"><b>1. What is the weather like in January?</b><br>A) It is hot<br>B) It is cold<br>C) It rains<br><select id="lq1"><option value="">Select your answer</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select><div id="lfb1" class="answer-feedback"></div></div>
+      <div class="question"><b>2. Why is Sonia happy in February?</b><br>A) It is her birthday month<br>B) She is at the lake<br>C) There is no school<br><select id="lq2"><option value="">Select your answer</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select><div id="lfb2" class="answer-feedback"></div></div>
+      <div class="question"><b>3. What happens in April?</b><br>A) It snows<br>B) It rains a lot<br>C) Sonia buys souvenirs<br><select id="lq3"><option value="">Select your answer</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select><div id="lfb3" class="answer-feedback"></div></div>
+      <div class="question"><b>4. What does Sonia want to play in May?</b><br>A) Soccer<br>B) Basketball<br>C) Tennis<br><select id="lq4"><option value="">Select your answer</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select><div id="lfb4" class="answer-feedback"></div></div>
+      <div class="question"><b>5. What does Sonia have in June?</b><br>A) A camera<br>B) A suitcase<br>C) A book<br><select id="lq5"><option value="">Select your answer</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select><div id="lfb5" class="answer-feedback"></div></div>
+      <div class="question"><b>6. Where is Sonia in July?</b><br>A) At the lake<br>B) At school<br>C) At home<br><select id="lq6"><option value="">Select your answer</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select><div id="lfb6" class="answer-feedback"></div></div>
+      <div class="question"><b>7. What colors are the leaves in October?</b><br>A) Blue and green<br>B) Red and yellow<br>C) Black and white<br><select id="lq7"><option value="">Select your answer</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select><div id="lfb7" class="answer-feedback"></div></div>
+      <div class="question"><b>8. What does Sonia want to do in December?</b><br>A) Share with her family<br>B) Swim in the lake<br>C) Buy souvenirs<br><select id="lq8"><option value="">Select your answer</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select><div id="lfb8" class="answer-feedback"></div></div>
+      <button class="action" onclick="checkListening()">Check Answers</button>
+      <div id="listeningScore" class="feedback"></div>
+    </div>
+  </section>
+
+  <section id="speaking" class="tab-content">
+    <div class="card">
+      <h2>Hablar / Speaking</h2>
+<h3>Ejercicio 1 / Exercise 1: Práctica de conversación en parejas / Partner Conversation Practice</h3>
+      <p class="instruction"><b>Instrucción / Instruction:</b> Practice the 3 conversations with a teammate. Work in teams of 2. One student is Student A and the other is Student B. Practice in Spanish. Use the English column only for support.</p>
+
+      <h3>Ejercicio 2 / Exercise 2: Conversación 1 / Conversation 1 — Mes favorito / Favorite Month</h3>
+      <table>
+        <tr><th>Spanish</th><th>English</th></tr>
+        <tr><td><b>Student A:</b> ¿Cuál es tu mes favorito?</td><td><b>Student A:</b> What is your favorite month?</td></tr>
+        <tr><td><b>Student B:</b> Mi mes favorito es julio.</td><td><b>Student B:</b> My favorite month is July.</td></tr>
+        <tr><td><b>Student A:</b> ¿Por qué?</td><td><b>Student A:</b> Why?</td></tr>
+        <tr><td><b>Student B:</b> Porque hace calor.</td><td><b>Student B:</b> Because it is hot.</td></tr>
+      </table>
+
+      <h3>Ejercicio 3 / Exercise 3: Conversación 2 / Conversation 2 — El clima / Weather</h3>
+      <table>
+        <tr><th>Spanish</th><th>English</th></tr>
+        <tr><td><b>Student A:</b> ¿Qué tiempo hace en abril?</td><td><b>Student A:</b> What is the weather like in April?</td></tr>
+        <tr><td><b>Student B:</b> En abril, llueve mucho.</td><td><b>Student B:</b> In April, it rains a lot.</td></tr>
+        <tr><td><b>Student A:</b> ¿Qué tiempo hace en mayo?</td><td><b>Student A:</b> What is the weather like in May?</td></tr>
+        <tr><td><b>Student B:</b> En mayo, hace sol.</td><td><b>Student B:</b> In May, it is sunny.</td></tr>
+      </table>
+
+      <h3>Ejercicio 4 / Exercise 4: Conversación 3 / Conversation 3 — El año de Sonia / Sonia’s Year</h3>
+      <table>
+        <tr><th>Spanish</th><th>English</th></tr>
+        <tr><td><b>Student A:</b> ¿Dónde está Sonia en julio?</td><td><b>Student A:</b> Where is Sonia in July?</td></tr>
+        <tr><td><b>Student B:</b> Sonia está en el lago.</td><td><b>Student B:</b> Sonia is at the lake.</td></tr>
+        <tr><td><b>Student A:</b> ¿Qué quiere hacer Sonia?</td><td><b>Student A:</b> What does Sonia want to do?</td></tr>
+        <tr><td><b>Student B:</b> Ella quiere nadar.</td><td><b>Student B:</b> She wants to swim.</td></tr>
+      </table>
+
+      <div class="rubric">
+        <div><b>Partner Practice</b><br>Practice all 3 conversations with your teammate.</div>
+        <div><b>Switch Roles</b><br>Student A and Student B switch roles after each conversation.</div>
+        <div><b>Focus</b><br>Use months and weather: enero, abril, julio, diciembre, hace frío, hace calor, llueve, hace sol.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing" class="tab-content">
+    <div class="card">
+      <h2>Escribir / Writing</h2>
+<h3>Ejercicio 1 / Exercise 1: Completa las oraciones / Complete the Sentences</h3>
+      <p class="instruction"><b>Instrucción / Instruction:</b> Complete each sentence with the missing Spanish word or phrase from the story. Each answer is clearly connected to the sentence.</p>
+
+      <div class="question">1. En enero, hace mucho <input id="q1" placeholder="frío / calor / sol">.<div id="fb1" class="answer-feedback"></div></div>
+      <div class="question">2. En febrero, Sonia quiere un <input id="q2" placeholder="pastel / balón / libro">.<div id="fb2" class="answer-feedback"></div></div>
+      <div class="question">3. En marzo, Sonia está en el <input id="q3" placeholder="parque / lago / viaje">.<div id="fb3" class="answer-feedback"></div></div>
+      <div class="question">4. En abril, <input id="q4" placeholder="llueve / nieva / hace calor"> mucho.<div id="fb4" class="answer-feedback"></div></div>
+      <div class="question">5. En mayo, Sonia quiere jugar <input id="q5" placeholder="fútbol / televisión / fotos">.<div id="fb5" class="answer-feedback"></div></div>
+      <div class="question">6. En junio, Sonia tiene una <input id="q6" placeholder="maleta / comida / cámara">.<div id="fb6" class="answer-feedback"></div></div>
+      <div class="question">7. En julio, Sonia está en el <input id="q7" placeholder="lago / parque / escuela">.<div id="fb7" class="answer-feedback"></div></div>
+      <div class="question">8. En septiembre, Sonia tiene <input id="q8" placeholder="clases / regalos / recuerdos">.<div id="fb8" class="answer-feedback"></div></div>
+      <div class="question">9. En octubre, Sonia ve hojas rojas y <input id="q9" placeholder="amarillas / azules / negras">.<div id="fb9" class="answer-feedback"></div></div>
+      <div class="question">10. En diciembre, Sonia quiere compartir con su <input id="q10" placeholder="familia / escuela / parque">.<div id="fb10" class="answer-feedback"></div></div>
+      <button class="action" onclick="checkPractice()">Check Practice</button>
+      <div id="practiceFeedback" class="feedback"></div>
+    </div>
+
+    <div class="card">
+      <h3>Ejercicio 2 / Exercise 2: Tarea de escritura / Writing Task</h3>
+      <p class="instruction"><b>Instrucción / Instruction:</b> Write 5–8 sentences about the months of the year. Include at least three months, two weather expressions, and one activity.</p>
+      <h4>Ejercicio 2A / Exercise 2A: Oraciones útiles / Useful Sentences</h4>
+      <ul>
+        <li>En enero, hace frío.</li>
+        <li>En febrero, estoy feliz.</li>
+        <li>En abril, llueve mucho.</li>
+        <li>En mayo, hace sol.</li>
+        <li>En junio, no hay escuela.</li>
+        <li>En julio, hace calor.</li>
+        <li>En septiembre, estoy en la escuela.</li>
+        <li>En octubre, veo hojas rojas y amarillas.</li>
+        <li>En diciembre, quiero compartir con mi familia.</li>
+      </ul>
+      <textarea id="writingText" placeholder="Example: En enero, hace frío. En mayo, hace sol. En julio, quiero nadar..."></textarea>
+      <button class="action" onclick="analyzeWriting()">Get Writing Feedback</button>
+      <div id="writingFeedback" class="feedback"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Aplicación de práctica: Los meses del año / Months of the Year Practice App · Lista para clase / Ready for classroom use
+</footer>
+
+<script>
+let listeningIsPlaying=false;
+let grammarIsPlaying=false;
+let listeningPaused=false;
+let grammarPaused=false;
+
+function openTab(tabId,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleUnit(bodyId, iconId){
+  const body=document.getElementById(bodyId);
+  const icon=document.getElementById(iconId);
+  body.classList.toggle('open');
+  icon.textContent=body.classList.contains('open') ? '−' : '+';
+}
+
+function showFeedback(id,msg){
+  const el=document.getElementById(id);
+  el.textContent=msg;
+  el.className='feedback show';
+}
+
+function setStatus(id,text){
+  const el=document.getElementById(id);
+  if(el){el.textContent=text;}
+}
+
+function setSelectedButton(prefix,index,count){
+  for(let i=0;i<count;i++){
+    const btn=document.getElementById(prefix+i);
+    if(btn){btn.classList.toggle('selected-part',i===index);}
+  }
+}
+
+const listeningParts=[
+  'En enero, hace frío. Sonia está en casa con su familia. En febrero, Sonia está feliz porque es el mes de su cumpleaños. En marzo, el clima cambia. En abril, llueve mucho.',
+  'En mayo, hace sol. Sonia quiere jugar fútbol. En junio, no hay escuela. Sonia está de vacaciones y tiene una maleta. En julio, hace calor y Sonia está en el lago.',
+  'En septiembre, Sonia está en la escuela. En octubre, ve hojas rojas y amarillas. En diciembre, hace mucho frío. Sonia tiene regalos y quiere compartir con su familia.'
+];
+const timelineLabels=[
+  'Part 1: January to April.',
+  'Part 2: May to July.',
+  'Part 3: September to December.'
+];
+
+function selectListeningPart(index,restartIfPlaying){
+  document.getElementById('audioTimeline').value=index;
+  document.getElementById('timelineLabel').textContent=timelineLabels[index];
+  document.getElementById('listeningStatus').textContent='Selected: Part '+(index+1);
+  setSelectedButton('listeningPart',index,3);
+  if(restartIfPlaying && listeningIsPlaying){playListeningAudio();}
+}
+
+function playListeningAudio(){
+  stopAllAudio();
+  const startIndex=Number(document.getElementById('audioTimeline').value);
+  selectListeningPart(startIndex,false);
+  const text=listeningParts.slice(startIndex).join(' ');
+  listeningIsPlaying=true;
+  listeningPaused=false;
+  setStatus('listeningPlayStatus','Playing');
+  speakText(text,'es-US',0.85,function(){
+    listeningIsPlaying=false;
+    listeningPaused=false;
+    setStatus('listeningPlayStatus','Stopped');
+  });
+}
+function pauseListeningAudio(){
+  if('speechSynthesis' in window && listeningIsPlaying){
+    speechSynthesis.pause();
+    listeningPaused=true;
+    setStatus('listeningPlayStatus','Paused');
+  }
+}
+function resumeListeningAudio(){
+  if('speechSynthesis' in window && listeningIsPlaying && listeningPaused){
+    speechSynthesis.resume();
+    listeningPaused=false;
+    setStatus('listeningPlayStatus','Playing');
+  }
+}
+function stopListeningAudio(){
+  if('speechSynthesis' in window){speechSynthesis.cancel();}
+  listeningIsPlaying=false;
+  listeningPaused=false;
+  setStatus('listeningPlayStatus','Stopped');
+}
+
+const grammarParts=[
+  'Part 1: The months of the year. In Spanish, the months are enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre.',
+  'Part 2: Weather words. Use hace frío for it is cold, hace calor for it is hot, hace sol for it is sunny, and llueve for it rains.',
+  'Part 3: Month pattern. To talk about a month, say En enero, En febrero, or En marzo. The word en means in.',
+  'Part 4: Sonia’s year. Sonia lives in Michigan. In winter it is cold. In spring the weather changes. In summer it is hot. In fall there are red and yellow leaves.'
+];
+const grammarLabels=[
+  'Part 1: The months of the year.',
+  'Part 2: Weather words.',
+  'Part 3: Month pattern.',
+  'Part 4: Sonia’s year.'
+];
+
+function selectGrammarPart(index,restartIfPlaying){
+  document.getElementById('grammarTimeline').value=index;
+  document.getElementById('grammarTimelineLabel').textContent=grammarLabels[index];
+  document.getElementById('grammarStatus').textContent='Selected: Part '+(index+1);
+  setSelectedButton('grammarPart',index,4);
+  if(restartIfPlaying && grammarIsPlaying){playGrammarAudio();}
+}
+
+function playGrammarAudio(){
+  stopAllAudio();
+  const startIndex=Number(document.getElementById('grammarTimeline').value);
+  selectGrammarPart(startIndex,false);
+  const text=grammarParts.slice(startIndex).join(' ');
+  grammarIsPlaying=true;
+  grammarPaused=false;
+  setStatus('grammarPlayStatus','Playing');
+  speakText(text,'en-US',0.9,function(){
+    grammarIsPlaying=false;
+    grammarPaused=false;
+    setStatus('grammarPlayStatus','Stopped');
+  });
+}
+function pauseGrammarAudio(){
+  if('speechSynthesis' in window && grammarIsPlaying){
+    speechSynthesis.pause();
+    grammarPaused=true;
+    setStatus('grammarPlayStatus','Paused');
+  }
+}
+function resumeGrammarAudio(){
+  if('speechSynthesis' in window && grammarIsPlaying && grammarPaused){
+    speechSynthesis.resume();
+    grammarPaused=false;
+    setStatus('grammarPlayStatus','Playing');
+  }
+}
+function stopGrammarAudio(){
+  if('speechSynthesis' in window){speechSynthesis.cancel();}
+  grammarIsPlaying=false;
+  grammarPaused=false;
+  setStatus('grammarPlayStatus','Stopped');
+}
+
+function stopAllAudio(){
+  if('speechSynthesis' in window){speechSynthesis.cancel();}
+  listeningIsPlaying=false;
+  grammarIsPlaying=false;
+  listeningPaused=false;
+  grammarPaused=false;
+  setStatus('listeningPlayStatus','Stopped');
+  setStatus('grammarPlayStatus','Stopped');
+}
+
+function speakText(text,lang,rate,onEnd){
+  if(!('speechSynthesis' in window)){
+    alert('Speech audio is not supported in this browser.');
+    if(onEnd){onEnd();}
+    return;
+  }
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=lang;
+  utterance.rate=rate;
+  utterance.pitch=1;
+  utterance.onend=function(){if(onEnd){onEnd();}};
+  utterance.onerror=function(){if(onEnd){onEnd();}};
+  speechSynthesis.speak(utterance);
+}
+
+function markQuestion(selectId,feedbackId,answer){
+  const val=document.getElementById(selectId).value;
+  const fb=document.getElementById(feedbackId);
+  const box=fb.closest('.question');
+  box.classList.remove('correct','incorrect');
+  fb.classList.remove('correct-text','incorrect-text');
+  if(val===answer){
+    box.classList.add('correct');
+    fb.classList.add('correct-text');
+    fb.textContent='✅ Correct';
+    return 1;
+  }
+  box.classList.add('incorrect');
+  fb.classList.add('incorrect-text');
+  fb.textContent='❌ Incorrect. Correct answer: '+answer;
+  return 0;
+}
+
+function checkListening(){
+  const answers=['B','A','B','A','B','A','B','A'];
+  let score=0;
+  answers.forEach((ans,i)=>{score+=markQuestion('lq'+(i+1),'lfb'+(i+1),ans);});
+  showFeedback('listeningScore','Final score: '+score+'/8. Review the red boxes and try again.');
+}
+
+function checkPractice(){
+  const answers=['frío','pastel','parque','llueve','fútbol','maleta','lago','clases','amarillas','familia'];
+  let score=0;
+  answers.forEach((answer,i)=>{
+    const number=i+1;
+    const input=document.getElementById('q'+number);
+    const feedback=document.getElementById('fb'+number);
+    const box=input.closest('.question');
+    const value=input.value.trim().toLowerCase();
+    box.classList.remove('correct','incorrect');
+    feedback.classList.remove('correct-text','incorrect-text');
+    if(value===answer){
+      score++;
+      box.classList.add('correct');
+      feedback.classList.add('correct-text');
+      feedback.textContent='✅ Correct';
+    }else{
+      box.classList.add('incorrect');
+      feedback.classList.add('incorrect-text');
+      feedback.textContent='❌ Incorrect. Correct answer: '+answer;
+    }
+  });
+  showFeedback('practiceFeedback','Final score: '+score+'/10. Review the red boxes and try again.');
+}
+
+function analyzeWriting(){
+  const text=document.getElementById('writingText').value.trim();
+  const lower=text.toLowerCase();
+  const words=text?text.split(/\s+/).length:0;
+  const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const weather=['hace frío','hace calor','hace sol','llueve'];
+  const usedMonths=months.filter(m=>lower.includes(m)).length;
+  const usedWeather=weather.filter(w=>lower.includes(w)).length;
+  let msg='You wrote '+words+' words, used '+usedMonths+' month(s), and used '+usedWeather+' weather expression(s). ';
+  msg += usedMonths<3 || usedWeather<2 ? 'Add more months and weather expressions.' : 'Good work. Check accents, punctuation, and sentence order.';
+  showFeedback('writingFeedback',msg);
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  selectGrammarPart(0,false);
+  selectListeningPart(0,false);
+});
+</script>
+</body>
+</html>
